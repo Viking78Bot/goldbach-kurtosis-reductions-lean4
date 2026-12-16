@@ -40,16 +40,24 @@ classification:
   msc2020: ["11P32", "11N36", "11P55"]
 
 sources:
-  - title: "Some problems of 'Partitio numerorum'; III: On the expression of a number as a sum of primes"
+  - title: "Truncated Eratosthenes Pre-Sieves, Primorial Totient Polarization, Bilinear Sieve Duality, and Hardy-Littlewood Fourth-Moment Kurtosis Reductions for Binary Goldbach"
     authors:
-      - "G. H. Hardy"
-      - "J. E. Littlewood"
-    id: "https://doi.org/10.1007/BF02403921"
+      - "Dmitriy Shultsev"
+    id: "https://github.com/Viking78Bot/goldbach-kurtosis-reductions-lean4"
     type: "paper"
-    location: "Acta Mathematica 44 (1923), 1-70"
-    relationship: "extends"
-    license: "unknown"
-    author_endorsement: "not-applicable"
+    location: "https://github.com/Viking78Bot/goldbach-kurtosis-reductions-lean4/blob/main/PAPER.md"
+    relationship: "formalizes"
+    license: "Apache-2.0"
+    author_endorsement: "endorsed"
+    note: >-
+      Accompanying manuscript (PAPER.md) and standalone Lean 4 formalization packaging all seven
+      pure-Mathlib flagship theorems in Challenge.lean (six hypothesis-free results and one
+      explicit conditional four-pillar global reduction) backed by 38 supporting theorems across
+      Chapters 1-5. Relative to the cited literature (Hardy & Littlewood 1923; Selberg 1950;
+      Jurkat & Richert 1965; Chen 1973; Montgomery & Vaughan 1975; Brudern & Perelli 1998;
+      Oliveira e Silva, Herzog & Pardi 2014), these formalized structural exclusions, bilinear
+      role-reversal integrand identities, and concrete fourth-moment kurtosis criteria are
+      machine-checked extensions; wider literature priority outside the cited references is unknown.
   - title: "The exceptional set in Goldbach's problem"
     authors:
       - "H. L. Montgomery"
@@ -57,9 +65,14 @@ sources:
     id: "https://doi.org/10.4064/aa-27-1-353-370"
     type: "paper"
     location: "Acta Arithmetica 27 (1975), 353-370"
-    relationship: "extends"
+    relationship: "adapts"
     license: "unknown"
     author_endorsement: "not-applicable"
+    note: >-
+      Establishes power-saving exceptional-set bounds for Binary Goldbach via minor-arc L^2
+      dispersion and Farey major-arc dissection; adapted in Theorems 1.4-1.7 for wide Farey
+      separation, Chebyshev-Parseval exceptional-set bounds over the concrete counter R_gb, and
+      linear-scale X/X = 1 envelope cancellation.
   - title: "An introduction to linearizable sieve problems"
     authors:
       - "W. B. Jurkat"
@@ -67,14 +80,34 @@ sources:
     id: "https://doi.org/10.4064/aa-11-2-217-240"
     type: "paper"
     location: "Acta Arithmetica 11 (1965), 217-240"
-    relationship: "extends"
+    relationship: "adapts"
     license: "unknown"
     author_endorsement: "not-applicable"
+    note: >-
+      Provides the linear-sieve lower bound constant formalized in Theorem 1.3 at the cube-root
+      threshold s = 3 (theta = 1) alongside the exact Buchstab excess and bilinear role-reversal
+      integrand identity.
+  - title: "Some problems of 'Partitio numerorum'; III: On the expression of a number as a sum of primes"
+    authors:
+      - "G. H. Hardy"
+      - "J. E. Littlewood"
+    id: "https://doi.org/10.1007/BF02403921"
+    type: "paper"
+    location: "Acta Mathematica 44 (1923), 1-70"
+    relationship: "background"
+    license: "unknown"
+    author_endorsement: "not-applicable"
+    note: >-
+      Introduces the singular-series predictor R_HL for Binary Goldbach representations underlying
+      the normalized relative error eta(m) = (R_gb(m) - R_HL(m)) / R_HL(m) in Theorems 1.5 and 1.7.
 
 related_formalizations:
   - id: "https://github.com/google-deepmind/formal-conjectures"
     relationship: "adapts"
-    note: "Theorem 1.7 and Chapter 5 Theorem 5.8 target the exact signature ∀ n : ℕ, 2 < n → Even n → ∃ p q, Prime p ∧ Prime q ∧ n = p + q of GoldbachConjecture.goldbach in FormalConjectures/Wikipedia/GoldbachConjecture.lean."
+    note: >-
+      Theorem 1.7 and Chapter 5 Theorem 5.8 target the exact signature
+      ∀ n : ℕ, 2 < n → Even n → ∃ p q, Prime p ∧ Prime q ∧ n = p + q of GoldbachConjecture.goldbach
+      in FormalConjectures/Wikipedia/GoldbachConjecture.lean.
 
 status:
   scope: >-
@@ -113,37 +146,37 @@ review:
 alignment:
   namespace: "GoldbachKurtosisReductions"
   statements:
-    - source: "Fourth-root zero-parity window equivalence, counterexample small-divisor obstruction, exact Omega = 2 rough semiprime factorization, and bounded-span divisor injectivity"
+    - source: "Theorem 1.1 — Fourth-root zero-parity window equivalence, counterexample small-divisor obstruction, exact Omega = 2 rough semiprime factorization, and bounded-span divisor injectivity"
       lean: "GoldbachKurtosisReductions.fourth_root_zero_parity_window_and_semiprime_rigidity"
       module: "GoldbachKurtosisReductions.MainResults"
       status: "proved"
-      note: "Unconditional theorem over standard Mathlib Nat.Prime."
-    - source: "Modulo-6 semiprime factor-class polarization, deterministic modulo-3 neighbor divisibility, and bounded-shift factor destruction"
+      note: "Hypothesis-free theorem over standard Mathlib Nat.Prime."
+    - source: "Theorem 1.2 — Modulo-6 semiprime factor-class polarization, deterministic modulo-3 neighbor divisibility, and bounded-shift factor destruction"
       lean: "GoldbachKurtosisReductions.semiprime_mod_six_polarization_and_neighbor_factor_disjointness"
       module: "GoldbachKurtosisReductions.MainResults"
       status: "proved"
-      note: "Unconditional theorem over standard Mathlib Nat.Prime."
-    - source: "Jurkat-Richert 2*log(2) cube-root parity kiss identity, positive Buchstab excess, and exact bilinear role-reversal integrand duality"
+      note: "Hypothesis-free theorem over standard Mathlib Nat.Prime."
+    - source: "Theorem 1.3 — Jurkat-Richert 2*log(2) cube-root parity kiss identity, positive Buchstab excess, and exact bilinear role-reversal integrand duality"
       lean: "GoldbachKurtosisReductions.buchstab_bilinear_role_reversal_duality_and_jurkat_richert_kiss"
       module: "GoldbachKurtosisReductions.MainResults"
       status: "proved"
-      note: "Unconditional sieve-duality theorem."
-    - source: "Wide Farey major-arc separation under 2*Q_0 < H, Dirichlet minor-arc conductor pinch, and De la Vallee Poussin double-harmonic anti-phase recoil"
+      note: "Hypothesis-free sieve-duality theorem."
+    - source: "Theorem 1.4 — Wide Farey major-arc separation under 2*Q_0 < H, Dirichlet minor-arc conductor pinch, and De la Vallee Poussin double-harmonic anti-phase recoil"
       lean: "GoldbachKurtosisReductions.disjoint_wide_farey_arcs_and_de_la_vallee_poussin_recoil"
       module: "GoldbachKurtosisReductions.MainResults"
       status: "proved"
-      note: "Unconditional circle-method and trigonometric positivity theorem."
-    - source: "Concrete Mathlib Goldbach representation counter equivalence, Chebyshev-Parseval exceptional-set bounds, Cauchy-Schwarz kurtosis floor, and full-octave monolith criterion"
+      note: "Hypothesis-free circle-method and trigonometric positivity theorem."
+    - source: "Theorem 1.5 — Concrete Mathlib Goldbach representation counter equivalence, Chebyshev-Parseval exceptional-set bounds, Cauchy-Schwarz kurtosis floor, and full-octave monolith criterion"
       lean: "GoldbachKurtosisReductions.concrete_goldbach_counter_and_kurtosis_monolith_criterion"
       module: "GoldbachKurtosisReductions.MainResults"
       status: "proved"
-      note: "Unconditional theorem binding R_gb(m) = #{p in [2, 2m-2] : p and 2m-p prime}."
-    - source: "Unconditional kernel verification of Binary Goldbach for 4 <= 2m <= 100 and scale-cancelled algebraic minor-arc exponential envelope decay"
+      note: "Hypothesis-free theorem binding R_gb(m) = #{p in [2, 2m-2] : p and 2m-p prime}."
+    - source: "Theorem 1.6 — Unconditional kernel verification of Binary Goldbach for 4 <= 2m <= 100 and scale-cancelled algebraic minor-arc exponential envelope decay"
       lean: "GoldbachKurtosisReductions.verified_finite_prefix_and_exponential_envelope_decay"
       module: "GoldbachKurtosisReductions.MainResults"
       status: "proved"
-      note: "Unconditional theorem."
-    - source: "Conditional four-pillar disjunctive global closure to google-deepmind/formal-conjectures GoldbachConjecture.goldbach"
+      note: "Hypothesis-free theorem."
+    - source: "Theorem 1.7 — Conditional four-pillar disjunctive global closure to google-deepmind/formal-conjectures GoldbachConjecture.goldbach"
       lean: "GoldbachKurtosisReductions.conditional_four_pillar_closure_of_formal_conjectures_goldbach"
       module: "GoldbachKurtosisReductions.MainResults"
       status: "proved"
