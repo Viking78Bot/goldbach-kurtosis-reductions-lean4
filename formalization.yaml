@@ -1,0 +1,152 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Truncated Eratosthenes Pre-Sieves, Bilinear Role-Reversal Duality, and Hardy-Littlewood L4 Kurtosis Reductions for Binary Goldbach"
+  description: >-
+    Self-contained Lean 4 and Mathlib formalization of 45 zero-sorry theorems across five chapters
+    and seven unified flagship statements (six hypothesis-free theorems and one explicit conditional
+    four-pillar global reduction) for Binary Goldbach representations 2n = p + q. Using only
+    standard Mathlib primitives and zero custom definitions in the public Challenge.lean signatures,
+    this development proves: (1) exact fourth-root zero-parity window equivalence on (B, B^2),
+    composite-midpoint and small-divisor counterexample obstructions, exact Omega = 2 rough
+    semiprime structure below (H + 1)^3, and strict rough-divisor injectivity on intervals of width
+    <= H; (2) modulo-6 semiprime factor-class polarization, deterministic modulo-3 neighbor
+    annihilation at offsets (+2, -4) and (-2, +4), and complete (u, v) factor destruction under
+    bounded shifts u*v +/- h; (3) the Jurkat-Richert 2*log(2) cube-root parity kiss identity versus
+    strictly positive Buchstab excess (1 - log 2)*HL > 0 and exact bilinear role-reversal integrand
+    duality 2/(t*(theta - t)) - 2/(theta*t*(1 - t)) = 2*(1 - theta)/(theta*(theta - t)*(1 - t)) >= 0;
+    (4) strict pairwise separation of wide Farey major arcs under 2*Q_0 < H, single-interval
+    Dirichlet minor-arc conductor pinch Q_0 < q < H, and De la Vallee Poussin double-harmonic
+    anti-phase recoil cos(2*theta) >= 1 - 4*eps + 2*eps^2; (5) equivalence between positivity of the
+    concrete Mathlib prime-pair counter R_gb(m) = #{p in [2, 2m - 2] : p and 2m - p prime} and
+    existence of a Goldbach representation, exact unit normalized deviation eta = -1 at every
+    exceptional point, Chebyshev-Parseval L^2/L^4 exceptional-set bounds, the Cauchy-Schwarz
+    fourth-moment kurtosis floor M_2^2 <= |Oct|*M_4, and full-octave kurtosis monolith closure
+    K_kurt*M_2^2 < |Oct|; (6) unconditional kernel verification of Binary Goldbach for 4 <= 2m <= 100
+    and scale-cancelled algebraic minor-arc envelope decay A_0*L^2*exp(-kappa*y/L^2) <
+    4*A_0*L^6/(kappa^2*y^2); and (7) conditional reduction of google-deepmind/formal-conjectures
+    GoldbachConjecture.goldbach to a finite prefix check plus a disjunctive per-octave sub-unit
+    dispersion bound across four analytic channels. Binary Goldbach itself is not claimed
+    unconditionally without discharging one of the explicit per-octave analytic moment hypotheses.
+  authors:
+    - "Dmitriy Shultsev"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Dmitriy Shultsev"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11P32", "11N36", "11P55"]
+
+sources:
+  - title: "Some problems of 'Partitio numerorum'; III: On the expression of a number as a sum of primes"
+    authors:
+      - "G. H. Hardy"
+      - "J. E. Littlewood"
+    id: "https://doi.org/10.1007/BF02403921"
+    type: "paper"
+    location: "Acta Mathematica 44 (1923), 1-70"
+    relationship: "extends"
+    license: "unknown"
+    author_endorsement: "not-applicable"
+  - title: "The exceptional set in Goldbach's problem"
+    authors:
+      - "H. L. Montgomery"
+      - "R. C. Vaughan"
+    id: "https://doi.org/10.4064/aa-27-1-353-370"
+    type: "paper"
+    location: "Acta Arithmetica 27 (1975), 353-370"
+    relationship: "extends"
+    license: "unknown"
+    author_endorsement: "not-applicable"
+  - title: "An introduction to linearizable sieve problems"
+    authors:
+      - "W. B. Jurkat"
+      - "H.-E. Richert"
+    id: "https://doi.org/10.4064/aa-11-2-217-240"
+    type: "paper"
+    location: "Acta Arithmetica 11 (1965), 217-240"
+    relationship: "extends"
+    license: "unknown"
+    author_endorsement: "not-applicable"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures"
+    relationship: "adapts"
+    note: "Theorem 1.7 and Chapter 5 Theorem 5.8 target the exact signature ∀ n : ℕ, 2 < n → Even n → ∃ p q, Prime p ∧ Prime q ∧ n = p + q of GoldbachConjecture.goldbach in FormalConjectures/Wikipedia/GoldbachConjecture.lean."
+
+status:
+  scope: >-
+    Proves 6 unconditional theorems (Theorems 1.1-1.6 in Challenge.lean, backed by 38 unconditionally
+    proved theorems across Chapters 1-5) and 1 explicit conditional global reduction (Theorem 1.7) to
+    the google-deepmind/formal-conjectures Binary Goldbach statement. Does not claim an unconditional
+    proof of Binary Goldbach without discharging one of the four explicit per-octave analytic
+    dispersion hypotheses in Lean.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini"]
+      framework: "Antigravity"
+      tool_setup: "AI-assisted Lean 4 proof engineering verified with Lake and Comparator (Lean, NanoDa, con-ron)"
+      cost:
+        wall_time: "6 hours"
+        spend_usd: "subscription-based"
+        hardware: "Linux workstation"
+      prompting_notes: "Truncated Eratosthenes roughness decompositions, Buchstab bilinear role-reversal integrand identities, and Cauchy-Schwarz fourth-moment kurtosis reductions over concrete Finset prime-pair counts"
+  spend_usd: "subscription-based"
+  notes: "All 45 theorems compile with zero sorry and zero custom axioms under Lean 4.36.0 module system and pass three-kernel Comparator verification."
+
+fidelity:
+  divergences: "none known"
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Dmitriy Shultsev"
+  notes: "Audited Challenge.lean statement signatures (zero custom definitions, concrete Finset.Icc prime-pair counter R_gb, and exact match to google-deepmind/formal-conjectures GoldbachConjecture.goldbach) and verified with lake comparator."
+
+alignment:
+  namespace: "GoldbachKurtosisReductions"
+  statements:
+    - source: "Fourth-root zero-parity window equivalence, counterexample small-divisor obstruction, exact Omega = 2 rough semiprime factorization, and bounded-span divisor injectivity"
+      lean: "GoldbachKurtosisReductions.fourth_root_zero_parity_window_and_semiprime_rigidity"
+      module: "GoldbachKurtosisReductions.MainResults"
+      status: "proved"
+      note: "Unconditional theorem over standard Mathlib Nat.Prime."
+    - source: "Modulo-6 semiprime factor-class polarization, deterministic modulo-3 neighbor divisibility, and bounded-shift factor destruction"
+      lean: "GoldbachKurtosisReductions.semiprime_mod_six_polarization_and_neighbor_factor_disjointness"
+      module: "GoldbachKurtosisReductions.MainResults"
+      status: "proved"
+      note: "Unconditional theorem over standard Mathlib Nat.Prime."
+    - source: "Jurkat-Richert 2*log(2) cube-root parity kiss identity, positive Buchstab excess, and exact bilinear role-reversal integrand duality"
+      lean: "GoldbachKurtosisReductions.buchstab_bilinear_role_reversal_duality_and_jurkat_richert_kiss"
+      module: "GoldbachKurtosisReductions.MainResults"
+      status: "proved"
+      note: "Unconditional sieve-duality theorem."
+    - source: "Wide Farey major-arc separation under 2*Q_0 < H, Dirichlet minor-arc conductor pinch, and De la Vallee Poussin double-harmonic anti-phase recoil"
+      lean: "GoldbachKurtosisReductions.disjoint_wide_farey_arcs_and_de_la_vallee_poussin_recoil"
+      module: "GoldbachKurtosisReductions.MainResults"
+      status: "proved"
+      note: "Unconditional circle-method and trigonometric positivity theorem."
+    - source: "Concrete Mathlib Goldbach representation counter equivalence, Chebyshev-Parseval exceptional-set bounds, Cauchy-Schwarz kurtosis floor, and full-octave monolith criterion"
+      lean: "GoldbachKurtosisReductions.concrete_goldbach_counter_and_kurtosis_monolith_criterion"
+      module: "GoldbachKurtosisReductions.MainResults"
+      status: "proved"
+      note: "Unconditional theorem binding R_gb(m) = #{p in [2, 2m-2] : p and 2m-p prime}."
+    - source: "Unconditional kernel verification of Binary Goldbach for 4 <= 2m <= 100 and scale-cancelled algebraic minor-arc exponential envelope decay"
+      lean: "GoldbachKurtosisReductions.verified_finite_prefix_and_exponential_envelope_decay"
+      module: "GoldbachKurtosisReductions.MainResults"
+      status: "proved"
+      note: "Unconditional theorem."
+    - source: "Conditional four-pillar disjunctive global closure to google-deepmind/formal-conjectures GoldbachConjecture.goldbach"
+      lean: "GoldbachKurtosisReductions.conditional_four_pillar_closure_of_formal_conjectures_goldbach"
+      module: "GoldbachKurtosisReductions.MainResults"
+      status: "proved"
+      note: "Conditional implication with explicit per-octave analytic moment parameters."
+
+acknowledgements: "Mathlib community, Palomar Registry maintainers, and Google DeepMind Formal Conjectures maintainers."

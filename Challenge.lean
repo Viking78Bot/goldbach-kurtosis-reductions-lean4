@@ -1,0 +1,220 @@
+module
+
+public import Mathlib
+
+@[expose] public section
+
+/-!
+# Truncated Eratosthenes Pre-Sieves, Bilinear Role-Reversal Duality, and Hardy–Littlewood `L⁴` Kurtosis Reductions for Binary Goldbach
+
+Small, independently auditable statement surface (`Challenge.lean`) using only standard Mathlib
+primitives (`0` custom definitions in public theorem signatures).
+
+## Overview of Results
+
+### Group I — Hypothesis-Free Eratosthenes Roughness, Modular Polarization, Sieve Duality, and Circle-Method Recoil (Theorems 1.1–1.4)
+1. `fourth_root_zero_parity_window_and_semiprime_rigidity`:
+   Unconditional equivalence (`↔`) between Binary Goldbach prime pairs `p + q = 2 * n` inside the
+   fourth-root interval `q ∈ (B, B ^ 2)` (`2 ≤ B`, `B ^ 2 < 2 * n`) and `B`-rough integers `q` with
+   prime reflection `2 * n - q`; necessary composite-midpoint and small-divisor conditions at any
+   hypothetical counterexample; exact `Ω = 2` rough semiprime factorization `2 * n - q = u * v`
+   below `(H + 1) ^ 3`; and strict divisor injectivity across intervals of width `≤ H`.
+2. `semiprime_mod_six_polarization_and_neighbor_factor_disjointness`:
+   Unconditional modulo-`6` factor-class alignment (`u % 6 = v % 6` on `(u * v) % 6 = 1`,
+   `u % 6 ≠ v % 6` on `(u * v) % 6 = 5`), deterministic modulo-`3` neighbor annihilation at offsets
+   `(+2, -4)` and `(-2, +4)`, and complete `(u, v)` factor destruction under bounded shifts
+   `u * v ± h`.
+3. `buchstab_bilinear_role_reversal_duality_and_jurkat_richert_kiss`:
+   Exact cube-root (`θ = 1`, `s = 3`) Jurkat–Richert / 1D-semiprime parity identity (`2 * log 2 = 2 * log 2`)
+   versus strictly positive Buchstab excess `(1 - log 2) * HL > 0`, negative 1D roughness-variation
+   margin `log ((θ - α) / (1 - α)) < 0` for `0 < α < θ < 1`, and non-negative bilinear role-reversal
+   integrand duality `2 / (t * (θ - t)) - 2 / (θ * t * (1 - t)) = 2 * (1 - θ) / (θ * (θ - t) * (1 - t)) ≥ 0`.
+4. `disjoint_wide_farey_arcs_and_de_la_vallee_poussin_recoil`:
+   Strict pairwise separation of wide Farey major arcs `|a₁ / q₁ - a₂ / q₂| > 1 / (q₁ H) + 1 / (q₂ H)`
+   under `2 * Q₀ < H`, single-interval Dirichlet conductor pinch `Q₀ < q < H`, and De la Vallée Poussin
+   `2 * (1 + cos θ) ^ 2 ≥ 0` / fourth-power `8 * (sin θ) ^ 4 ≥ 0` double-harmonic anti-phase recoil
+   `cos (2 * θ) ≥ 1 - 4 * ε + 2 * ε ^ 2`.
+
+### Group II — Concrete Goldbach Counting Function, Cauchy–Schwarz `L⁴` Kurtosis Monolith, and Conditional Global Closure (Theorems 1.5–1.7)
+5. `concrete_goldbach_counter_and_kurtosis_monolith_criterion`:
+   Binds the concrete Mathlib prime-pair counter
+   `R_gb m := ((Finset.Icc 2 (2 * m - 2)).filter (fun p => Nat.Prime p ∧ Nat.Prime (2 * m - p))).card`,
+   proves `0 < R_gb m ↔ ∃ p q : ℕ, Nat.Prime p ∧ Nat.Prime q ∧ p + q = 2 * m` for all `2 ≤ m`,
+   establishes exact unit deviation `η = -1` (`η ^ 2 = η ^ 4 = 1`) at every exceptional point,
+   Chebyshev–Parseval `L²`/`L⁴` exceptional-set bounds, the Cauchy–Schwarz fourth-moment kurtosis
+   floor `M₂ ^ 2 ≤ |Oct| * M₄`, and the full-octave kurtosis monolith closure criterion
+   `K_kurt * M₂ ^ 2 < |Oct| → ∀ m ∈ Oct, ∃ p q : ℕ, Nat.Prime p ∧ Nat.Prime q ∧ p + q = 2 * m`.
+6. `verified_finite_prefix_and_exponential_envelope_decay`:
+   Unconditional kernel verification of Binary Goldbach for all `2 ≤ m ≤ 50` (`4 ≤ 2 * m ≤ 100`),
+   together with exact linear-scale `X / X = 1` cancellation, limit-free sub-unit algebraic decay
+   `A₀ * L ^ 2 * exp (-(κ * y / L ^ 2)) < (4 * A₀ * L ^ 6) / (κ ^ 2 * y ^ 2) ≤ 1`, and strict
+   monotonic envelope decay past the inflection threshold.
+7. `conditional_four_pillar_closure_of_formal_conjectures_goldbach`:
+   Reduces Google DeepMind's `FormalConjectures` `GoldbachConjecture.goldbach` statement
+   (`∀ n : ℕ, 2 < n → Even n → ∃ p q : ℕ, Prime p ∧ Prime q ∧ n = p + q`) to a finite prefix check
+   plus a disjunctive per-octave sub-unit dispersion bound across four analytic channels (wide-arc
+   `L²`, Siegel–Walfisz `L²`, elementary `R_HL`-normalized `L²` on `U_rem`, or full-octave `L⁴`
+   kurtosis monolith).
+
+## Scope Note
+Theorems 1.1–1.6 are proved unconditionally with zero custom axioms. Theorem 1.7 is an explicit
+conditional reduction: this formalization does not claim an unconditional resolution of Binary
+Goldbach without discharging one of the explicit per-octave analytic moment hypotheses in Lean.
+-/
+
+namespace GoldbachKurtosisReductions
+
+/-- **Theorem 1.1 (Hypothesis-Free Fourth-Root Zero-Parity Window and Semiprime Factor Rigidity):**
+Unconditional `B`-rough partner equivalence on `(B, B ^ 2)`, composite-midpoint and small-divisor
+obstructions at any hypothetical Goldbach counterexample, exact `Ω = 2` semiprime structure of
+`H`-rough composites below `(H + 1) ^ 3`, and strict rough-divisor injectivity on intervals of
+width `≤ H`. -/
+theorem fourth_root_zero_parity_window_and_semiprime_rigidity
+    (n B H : ℕ) (hB : 2 ≤ B) (h_top : B ^ 2 < 2 * n) :
+    ((∃ p q : ℕ, Nat.Prime p ∧ Nat.Prime q ∧ B < q ∧ q < B ^ 2 ∧ p + q = 2 * n) ↔
+      (∃ q : ℕ, B < q ∧ q < B ^ 2 ∧
+        (∀ r : ℕ, Nat.Prime r → r ≤ B → ¬ (r ∣ q)) ∧ Nat.Prime (2 * n - q))) ∧
+    ((∀ p q : ℕ, Nat.Prime p → Nat.Prime q → p + q ≠ 2 * n) →
+      ¬ Nat.Prime n ∧
+      (∀ P : ℕ, Nat.Prime P → 2 * n - B ^ 2 < P → P < 2 * n - B →
+        ∃ r : ℕ, Nat.Prime r ∧ r ≤ B ∧ r ∣ (2 * n - P)) ∧
+      (2 * n < (H + 1) ^ 3 →
+        ∀ q : ℕ, Nat.Prime q → q + 2 ≤ 2 * n →
+          (∀ r : ℕ, Nat.Prime r → r ≤ H → ¬ (r ∣ (2 * n - q))) →
+          ∃ u v : ℕ, Nat.Prime u ∧ Nat.Prime v ∧ H < u ∧ H < v ∧ 2 * n - q = u * v)) ∧
+    (∀ q1 q2 u : ℕ, q1 < q2 → q2 ≤ 2 * n → q2 - q1 ≤ H → H < u →
+      ¬ (u ∣ (2 * n - q1) ∧ u ∣ (2 * n - q2))) := by
+  sorry
+
+/-- **Theorem 1.2 (Hypothesis-Free Semiprime Modulo-6 Polarization and Neighbor Factor Destruction):**
+For odd prime factors `u, v > 3`, `(u * v) % 6 = 1` forces `u % 6 = v % 6` and `3 ∣ (u * v + 2)`,
+`3 ∣ (u * v - 4)`, while `(u * v) % 6 = 5` forces `u % 6 ≠ v % 6` and `3 ∣ (u * v - 2)`,
+`3 ∣ (u * v + 4)`; moreover, any nonzero shift `0 < h < min u v` (`h ≤ u * v`) destroys both
+factors `u` and `v` simultaneously on `u * v ± h`. -/
+theorem semiprime_mod_six_polarization_and_neighbor_factor_disjointness
+    (u v h : ℕ) (hu : Nat.Prime u) (hv : Nat.Prime v) (hu3 : 3 < u) (hv3 : 3 < v)
+    (hh : 0 < h) (hhu : h < u) (hhv : h < v) :
+    ((u * v) % 6 = 1 → u % 6 = v % 6 ∧ 3 ∣ (u * v + 2) ∧ 3 ∣ (u * v - 4)) ∧
+    ((u * v) % 6 = 5 → u % 6 ≠ v % 6 ∧ 3 ∣ (u * v - 2) ∧ 3 ∣ (u * v + 4)) ∧
+    (¬ (u ∣ (u * v + h)) ∧ ¬ (v ∣ (u * v + h)) ∧
+      ¬ (u ∣ (u * v - h)) ∧ ¬ (v ∣ (u * v - h))) := by
+  sorry
+
+/-- **Theorem 1.3 (Hypothesis-Free Buchstab Bilinear Role-Reversal Duality and Cube-Root Parity Kiss):**
+Proves the exact `2 * log 2` Jurkat–Richert cube-root parity kiss (`s = 3`, `θ = 1`) against strictly
+positive Buchstab excess `(1 - log 2) * HL > 0`, the negative 1D roughness-variation margin
+`log ((θ - α) / (1 - α)) < 0` (`0 < α < θ < 1`), and the exact bilinear role-reversal integrand
+identity `2 / (t * (θ - t)) - 2 / (θ * t * (1 - t)) = 2 * (1 - θ) / (θ * (θ - t) * (1 - t)) ≥ 0`. -/
+theorem buchstab_bilinear_role_reversal_duality_and_jurkat_richert_kiss
+    (e_gamma HL α t θ : ℝ) (heg : e_gamma ≠ 0) (hHL : 0 < HL)
+    (hα : 0 < α) (hαθ : α < θ) (ht : 0 < t) (htθ : t < θ) (hθ : θ < 1) :
+    (3 / e_gamma) * (2 * e_gamma * Real.log 2 / 3) * HL = (2 * Real.log 2) * HL ∧
+    (1 + Real.log 2) * HL - (2 * Real.log 2) * HL = (1 - Real.log 2) * HL ∧
+    0 < (1 - Real.log 2) * HL ∧
+    Real.log ((θ - α) / (1 - α)) < 0 ∧
+    2 / (t * (θ - t)) - 2 / (θ * t * (1 - t)) =
+      2 * (1 - θ) / (θ * (θ - t) * (1 - t)) ∧
+    0 < 2 / (t * (θ - t)) - 2 / (θ * t * (1 - t)) := by
+  sorry
+
+/-- **Theorem 1.4 (Hypothesis-Free Wide Farey Major-Arc Disjointness and De la Vallée Poussin Recoil):**
+Wide Farey major arcs (`1 ≤ q₁, q₂ ≤ Q₀`, `2 * Q₀ < H`) are strictly disjoint, pinching every
+minor-arc Dirichlet rational approximation into `Q₀ < q < H`, while the De la Vallée Poussin and
+fourth-power trigonometric kernels enforce `cos (2 * θ) ≥ 1 - 4 * ε + 2 * ε ^ 2` under anti-phase
+`cos θ ≤ -1 + ε`. -/
+theorem disjoint_wide_farey_arcs_and_de_la_vallee_poussin_recoil
+    (a1 a2 : ℤ) (q1 q2 q Q0 H : ℕ) (θ ε : ℝ)
+    (hq1 : 1 ≤ q1) (hq2 : 1 ≤ q2) (h1Q : q1 ≤ Q0) (h2Q : q2 ≤ Q0)
+    (h_pinch : 2 * Q0 < H) (h_neq : a1 * (q2 : ℤ) ≠ a2 * (q1 : ℤ))
+    (h_dir : 1 ≤ q ∧ q < H) (h_minor : ¬ (q ≤ Q0)) :
+    (1 : ℝ) / ((q1 : ℝ) * (H : ℝ)) + (1 : ℝ) / ((q2 : ℝ) * (H : ℝ)) <
+      |(a1 : ℝ) / (q1 : ℝ) - (a2 : ℝ) / (q2 : ℝ)| ∧
+    (Q0 < q ∧ q < H) ∧
+    3 + 4 * Real.cos θ + Real.cos (2 * θ) = 2 * (1 + Real.cos θ) ^ 2 ∧
+    0 ≤ 3 + 4 * Real.cos θ + Real.cos (2 * θ) ∧
+    3 - 4 * Real.cos (2 * θ) + Real.cos (4 * θ) = 8 * (Real.sin θ) ^ 4 ∧
+    (Real.cos θ ≤ -1 + ε → 0 ≤ ε → ε ≤ 1 → 1 - 4 * ε + 2 * ε ^ 2 ≤ Real.cos (2 * θ)) := by
+  sorry
+
+/-- **Theorem 1.5 (Hypothesis-Free Concrete Goldbach Counter Equivalence and `L⁴` Kurtosis Monolith):**
+For the concrete prime-pair counter
+`R_gb m := ((Finset.Icc 2 (2 * m - 2)).filter (fun p => Nat.Prime p ∧ Nat.Prime (2 * m - p))).card`,
+`0 < R_gb m` is equivalent to `∃ p q, Nat.Prime p ∧ Nat.Prime q ∧ p + q = 2 * m` (`2 ≤ m`), every
+exceptional `m ∈ E_zero` forces unit normalized deviation `η m = -1` (`η ^ 2 = η ^ 4 = 1`), the
+Cauchy–Schwarz kurtosis floor `M₂ ^ 2 ≤ |Oct| * M₄` holds unconditionally, and
+`K_kurt * M₂ ^ 2 < |Oct|` forces `E_zero = ∅` and concrete Goldbach representations on all of `Oct`. -/
+theorem concrete_goldbach_counter_and_kurtosis_monolith_criterion
+    (Oct : Finset ℕ) (R_HL : ℕ → ℝ) (K_kurt : ℝ)
+    (hOct : ∀ m ∈ Oct, 2 ≤ m) (hHL : ∀ m ∈ Oct, 0 < R_HL m) :
+    let R_gb : ℕ → ℕ := fun m =>
+      ((Finset.Icc 2 (2 * m - 2)).filter (fun p => Nat.Prime p ∧ Nat.Prime (2 * m - p))).card
+    let η : ℕ → ℝ := fun m => ((R_gb m : ℝ) - R_HL m) / R_HL m
+    let E_zero : Finset ℕ := Oct.filter (fun m => R_gb m = 0)
+    let M2 : ℝ := ∑ m ∈ Oct, (η m) ^ 2
+    let M4 : ℝ := ∑ m ∈ Oct, (η m) ^ 4
+    (∀ m : ℕ, 2 ≤ m →
+      (0 < R_gb m ↔ ∃ p q : ℕ, Nat.Prime p ∧ Nat.Prime q ∧ p + q = 2 * m)) ∧
+    (∀ m ∈ E_zero, η m = -1 ∧ (η m) ^ 2 = 1 ∧ (η m) ^ 4 = 1) ∧
+    (E_zero.card : ℝ) ≤ M2 ∧
+    (E_zero.card : ℝ) ≤ M4 ∧
+    M2 ^ 2 ≤ (Oct.card : ℝ) * M4 ∧
+    (0 < (Oct.card : ℝ) → M4 ≤ (K_kurt * M2 ^ 2) / (Oct.card : ℝ) →
+      K_kurt * M2 ^ 2 < (Oct.card : ℝ) →
+      E_zero = ∅ ∧ ∀ m ∈ Oct, ∃ p q : ℕ, Nat.Prime p ∧ Nat.Prime q ∧ p + q = 2 * m) := by
+  sorry
+
+/-- **Theorem 1.6 (Hypothesis-Free Finite Prefix Certificate and Exponential Minor-Arc Envelope Decay):**
+Verifies Binary Goldbach unconditionally for all `2 ≤ m ≤ 50` (`4 ≤ 2 * m ≤ 100`), proves exact
+linear-scale `X / X = 1` cancellation and the limit-free algebraic bound
+`A₀ * L ^ 2 * exp (-(κ * y / L ^ 2)) < (4 * A₀ * L ^ 6) / (κ ^ 2 * y ^ 2)` (sub-unit whenever
+`4 * A₀ * L ^ 6 ≤ κ ^ 2 * y ^ 2`), and establishes strict monotonic decay past the inflection peak. -/
+theorem verified_finite_prefix_and_exponential_envelope_decay
+    (X c_min γ_wc A0 κ L y L1 L2 z1 z2 : ℝ)
+    (hX : X ≠ 0) (hA0 : 0 < A0) (hκ : 0 < κ) (hL : 0 < L) (hy : 0 < y)
+    (hL1 : 0 < L1) (hL2 : 0 < L2) (h_dec : 2 * Real.log (L2 / L1) < κ * (z2 - z1)) :
+    (∀ m : ℕ, 2 ≤ m → m ≤ 50 → ∃ p q : ℕ, Nat.Prime p ∧ Nat.Prime q ∧ p + q = 2 * m) ∧
+    ((X / 2) * Real.exp (- (κ * y / L ^ 2))) * (c_min * L ^ 2 / X) * γ_wc =
+      ((c_min * γ_wc) / 2) * L ^ 2 * Real.exp (- (κ * y / L ^ 2)) ∧
+    A0 * L ^ 2 * Real.exp (- (κ * y / L ^ 2)) < (4 * A0 * L ^ 6) / (κ ^ 2 * y ^ 2) ∧
+    (4 * A0 * L ^ 6 ≤ κ ^ 2 * y ^ 2 → A0 * L ^ 2 * Real.exp (- (κ * y / L ^ 2)) < 1) ∧
+    A0 * L2 ^ 2 * Real.exp (- (κ * z2)) < A0 * L1 ^ 2 * Real.exp (- (κ * z1)) := by
+  sorry
+
+/-- **Theorem 1.7 (Conditional Four-Pillar Global Closure to DeepMind's `FormalConjectures` Goldbach Statement):**
+Using the concrete Mathlib prime-pair counter `R_gb`, reduces the exact `google-deepmind/formal-conjectures`
+statement `∀ n : ℕ, 2 < n → Even n → ∃ p q : ℕ, Prime p ∧ Prime q ∧ n = p + q` to a finite prefix
+verification below `N0` together with a per-octave disjunctive sub-unit moment bound across four
+analytic channels (wide-arc `L²`, Siegel–Walfisz `L²`, elementary `R_HL`-normalized `L²` on `U_rem`,
+or full-octave `L⁴` kurtosis monolith on `Oct`). -/
+theorem conditional_four_pillar_closure_of_formal_conjectures_goldbach
+    (N0 : ℕ) (oct : ℕ → ℕ) (U_rem Oct : ℕ → Finset ℕ)
+    (η_wide η_sw : ℕ → ℕ → ℝ) (R_HL K_kurt : ℕ → ℝ)
+    (h_sub : ∀ k, U_rem k ⊆ Oct k)
+    (h_card : ∀ k, 0 < ((Oct k).card : ℝ))
+    (hHL : ∀ k, ∀ m ∈ Oct k, 0 < R_HL m)
+    (h_pref : ∀ m, 2 ≤ m → m < N0 →
+      ∃ p q : ℕ, Nat.Prime p ∧ Nat.Prime q ∧ p + q = 2 * m)
+    (h_route : ∀ m, N0 ≤ m →
+      (∃ p q : ℕ, Nat.Prime p ∧ Nat.Prime q ∧ p + q = 2 * m) ∨ m ∈ U_rem (oct m))
+    (h_u_wide : ∀ m, N0 ≤ m →
+      (¬ ∃ p q : ℕ, Nat.Prime p ∧ Nat.Prime q ∧ p + q = 2 * m) → (1 : ℝ) ≤ |η_wide (oct m) m|)
+    (h_u_sw : ∀ m, N0 ≤ m →
+      (¬ ∃ p q : ℕ, Nat.Prime p ∧ Nat.Prime q ∧ p + q = 2 * m) → (1 : ℝ) ≤ |η_sw (oct m) m|)
+    (h_kurt : ∀ k,
+      let R_gb : ℕ → ℕ := fun m =>
+        ((Finset.Icc 2 (2 * m - 2)).filter (fun p => Nat.Prime p ∧ Nat.Prime (2 * m - p))).card
+      (∑ m ∈ Oct k, (((R_gb m : ℝ) - R_HL m) / R_HL m) ^ 4) ≤
+        (K_kurt k * (∑ m ∈ Oct k, (((R_gb m : ℝ) - R_HL m) / R_HL m) ^ 2) ^ 2) / ((Oct k).card : ℝ))
+    (h_pillars : ∀ k : ℕ,
+      let R_gb : ℕ → ℕ := fun m =>
+        ((Finset.Icc 2 (2 * m - 2)).filter (fun p => Nat.Prime p ∧ Nat.Prime (2 * m - p))).card
+      (∑ m ∈ U_rem k, (η_wide k m) ^ 2 < 1) ∨
+      (∑ m ∈ U_rem k, (η_sw k m) ^ 2 < 1) ∨
+      (∑ m ∈ U_rem k, (((R_gb m : ℝ) - R_HL m) / R_HL m) ^ 2 < 1) ∨
+      (K_kurt k * (∑ m ∈ Oct k, (((R_gb m : ℝ) - R_HL m) / R_HL m) ^ 2) ^ 2 < ((Oct k).card : ℝ))) :
+    ∀ n : ℕ, 2 < n → Even n → ∃ p q : ℕ, Prime p ∧ Prime q ∧ n = p + q := by
+  sorry
+
+end GoldbachKurtosisReductions
+
+end

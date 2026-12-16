@@ -1,0 +1,20 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "definition_names": [],
+  "theorem_names": [
+    "GoldbachKurtosisReductions.fourth_root_zero_parity_window_and_semiprime_rigidity",
+    "GoldbachKurtosisReductions.semiprime_mod_six_polarization_and_neighbor_factor_disjointness",
+    "GoldbachKurtosisReductions.buchstab_bilinear_role_reversal_duality_and_jurkat_richert_kiss",
+    "GoldbachKurtosisReductions.disjoint_wide_farey_arcs_and_de_la_vallee_poussin_recoil",
+    "GoldbachKurtosisReductions.concrete_goldbach_counter_and_kurtosis_monolith_criterion",
+    "GoldbachKurtosisReductions.verified_finite_prefix_and_exponential_envelope_decay",
+    "GoldbachKurtosisReductions.conditional_four_pillar_closure_of_formal_conjectures_goldbach"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
