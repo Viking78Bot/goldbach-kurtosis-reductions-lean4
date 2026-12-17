@@ -102,7 +102,7 @@ theorem factorization_eq_of_extract {n p e n' : ℕ}
       exact ⟨Nat.prime_of_mem_primeFactors hqm, hne⟩
     have hnot_m : ¬ (p ∣ ∏ q ∈ n.primeFactors.erase p, q ^ n.factorization q) :=
       not_dvd_prod_erase_prime hp _ hU
-    exact (extract_prime_pow_unique hp hnot_m hnot (hprod.trans heq)).1
+    exact (extract_prime_pow_unique hp hnot_m hnot (hprod.symm.trans heq)).1
   · have h0 : n.factorization p = 0 := factorization_zero_of_not_mem_primeFactors hp_mem
     have hnot_n : ¬ (p ∣ n) := fun hpn => hp_mem (Nat.mem_primeFactors.mpr ⟨hp, hpn, by omega⟩)
     have hn_z : p ^ 0 * n = n := by simp
@@ -399,8 +399,9 @@ theorem goldbach_of_balloon_restricted_two_sided_liouville_negativity
         have h_neg := h_balloon_liouville m H (by omega) hlo hhi h_surv
         exact (goldbach_of_two_sided_liouville_negativity m H hm2 hhi).2 h_neg |>.2
       · unfold IsBalloonSqrtSurvivor at h_surv
-        push_neg at h_surv
-        rcases h_surv with ⟨p, hp_sqrt, hp_pr, hq_pr⟩
+        rcases Classical.not_forall.mp h_surv with ⟨p, hp_not⟩
+        rcases Classical.not_imp.mp hp_not with ⟨hp_sqrt, h_pair⟩
+        rcases Classical.not_not.mp h_pair with ⟨hp_pr, hq_pr⟩
         have hsqrt_le : Nat.sqrt (2 * m) ≤ 2 * m := by
           by_contra hgt
           have hs : (2 * m + 1) * (2 * m + 1) ≤ 2 * m := Nat.le_sqrt.mp (by omega)
