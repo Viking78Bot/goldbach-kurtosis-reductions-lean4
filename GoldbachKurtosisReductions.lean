@@ -13,15 +13,18 @@ public import GoldbachKurtosisReductions.Ch7B_TwoFormCRT
 public import GoldbachKurtosisReductions.Ch7C_SelbergDiagonalization
 public import GoldbachKurtosisReductions.Ch7D_RadicalHarmonicLowerBound
 public import GoldbachKurtosisReductions.Ch7E_UnconditionalEdgeClosure
+public import GoldbachKurtosisReductions.Ch8_TwoSidedLiouvillePolarization
 
 @[expose] public section
 
 /-!
 # Goldbach Kurtosis Reductions — Root Module
 
-Exports Chapters 1–7E (`90+` theorems) and `11` standalone `Challenge.lean` / `comparator.json`
+Exports Chapters 1–8 (`98+` theorems) and `12` standalone `Challenge.lean` / `comparator.json`
 flagship theorems (`0 sorry`, standard axioms `[propext, Classical.choice, Quot.sound]`), including
-the unconditional analytical bound `F_edge ≤ 2 + 12288 B · S(2m) · (2m log log(2m)) / log³(2m)`.
+the unconditional analytical bound `F_edge ≤ 2 + 12288 B · S(2m) · (2m log log(2m)) / log³(2m)` and
+two-sided Liouville polarization `∑_{a ∈ R_H(2m)} (-1)^{Ω(a)} = N₂₂ - N₁₁ = S₂ - S₁` on the
+head-deflated balloon remainder.
 -/
 
 end
