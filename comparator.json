@@ -14,7 +14,8 @@
     "GoldbachKurtosisReductions.one_sided_deficit_octave_closure",
     "GoldbachKurtosisReductions.edge_semiprime_divisible_cap_and_selberg_two_form_sieve",
     "GoldbachKurtosisReductions.unconditional_edge_negligibility_and_liouville_n22_synthesis",
-    "GoldbachKurtosisReductions.two_sided_liouville_polarization_and_balloon_closure"
+    "GoldbachKurtosisReductions.two_sided_liouville_polarization_and_balloon_closure",
+    "GoldbachKurtosisReductions.central_window_debt_staircase_threshold_erasure_and_repayment_closure"
   ],
   "permitted_axioms": [
     "propext",
