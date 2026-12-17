@@ -9,7 +9,10 @@
     "GoldbachKurtosisReductions.disjoint_wide_farey_arcs_and_de_la_vallee_poussin_recoil",
     "GoldbachKurtosisReductions.concrete_goldbach_counter_and_kurtosis_monolith_criterion",
     "GoldbachKurtosisReductions.verified_finite_prefix_and_exponential_envelope_decay",
-    "GoldbachKurtosisReductions.conditional_four_pillar_closure_of_formal_conjectures_goldbach"
+    "GoldbachKurtosisReductions.conditional_four_pillar_closure_of_formal_conjectures_goldbach",
+    "GoldbachKurtosisReductions.concrete_bilinear_partition_and_short_window_pi_bound",
+    "GoldbachKurtosisReductions.one_sided_deficit_octave_closure",
+    "GoldbachKurtosisReductions.edge_semiprime_divisible_cap_and_selberg_two_form_sieve"
   ],
   "permitted_axioms": [
     "propext",

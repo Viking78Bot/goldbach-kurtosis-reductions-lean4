@@ -492,6 +492,112 @@ theorem goldbach_of_concrete_buchstab_margin
   have hgap : F m H < G m H := by exact_mod_cast h_real_lt
   exact ⟨hgap, goldbach_of_bilinear_gap m H hm hcube hgap⟩
 
+/-- Truncated bilinear counter restricting the smaller prime factor `u` explicitly to
+`H + 1 ≤ u ≤ Nat.sqrt (2 * m - 2)`. -/
+def sqrtCollarSemiprimePairs (m H : ℕ) : Finset (ℕ × ℕ) :=
+  ((Finset.Icc (H + 1) (Nat.sqrt (2 * m - 2))) ×ˢ
+   (Finset.Icc (H + 1) (2 * m))).filter fun uv =>
+    uv.1.Prime ∧ uv.2.Prime ∧
+    uv.1 ≤ uv.2 ∧
+    uv.1 * uv.2 ≤ 2 * m - 2 ∧
+    (2 * m - uv.1 * uv.2).Prime
+
+/-- **Theorem 6.4d (Exact Square-Root Outer Support Identity for `F`):**
+`roughSemiprimePairs m H` coincides identically with `sqrtCollarSemiprimePairs m H` (with zero
+truncation error). Note that classical Bombieri–Vinogradov reaches `√N / (log N)^B`, so the
+remaining boundary strip `√N / (log N)^B < u ≤ ⌊√(2m - 2)⌋` (`F_edge`) is isolated in Chapter 7. -/
+theorem roughSemiprimePairs_eq_sqrtCollar (m H : ℕ) :
+    roughSemiprimePairs m H = sqrtCollarSemiprimePairs m H ∧
+      F m H = (sqrtCollarSemiprimePairs m H).card := by
+  have h_eq : roughSemiprimePairs m H = sqrtCollarSemiprimePairs m H := by
+    ext uv
+    constructor
+    · intro huv
+      rcases rough_semiprime_smaller_factor_sq_le huv with ⟨_, hu_sq⟩
+      have hu_sqrt : uv.1 ≤ Nat.sqrt (2 * m - 2) := Nat.le_sqrt.mpr hu_sq
+      rcases Finset.mem_filter.mp huv with ⟨hprod, hrest⟩
+      rcases Finset.mem_product.mp hprod with ⟨hu_icc, hv_icc⟩
+      rcases Finset.mem_Icc.mp hu_icc with ⟨hu_lo, _⟩
+      exact Finset.mem_filter.mpr
+        ⟨Finset.mem_product.mpr ⟨Finset.mem_Icc.mpr ⟨hu_lo, hu_sqrt⟩, hv_icc⟩, hrest⟩
+    · intro huv
+      rcases Finset.mem_filter.mp huv with ⟨hprod, hrest⟩
+      rcases Finset.mem_product.mp hprod with ⟨hu_icc, hv_icc⟩
+      rcases Finset.mem_Icc.mp hu_icc with ⟨hu_lo, hu_sqrt⟩
+      have hu_hi : uv.1 ≤ 2 * m :=
+        le_trans hu_sqrt (le_trans (Nat.sqrt_le_self (2 * m - 2)) (by omega))
+      exact Finset.mem_filter.mpr
+        ⟨Finset.mem_product.mpr ⟨Finset.mem_Icc.mpr ⟨hu_lo, hu_hi⟩, hv_icc⟩, hrest⟩
+  exact ⟨h_eq, by unfold F; rw [h_eq]⟩
+
+/-- Helper: When `H ≤ S`, the primes in `[H + 1, S]` have exact cardinality `π(S) - π(H)`. -/
+theorem card_primes_Icc_succ_eq_sub (H S : ℕ) (hHS : H ≤ S) :
+    ((Finset.Icc (H + 1) S).filter Nat.Prime).card =
+      ((Finset.Icc 1 S).filter Nat.Prime).card -
+        ((Finset.Icc 1 H).filter Nat.Prime).card := by
+  set A := (Finset.Icc 1 S).filter Nat.Prime
+  have h_part : A.card = (A.filter (fun p => p ≤ H)).card + (A.filter (fun p => ¬ (p ≤ H))).card :=
+    (Finset.card_filter_add_card_filter_not (s := A) (p := fun p => p ≤ H)).symm
+  have h_left : A.filter (fun p => p ≤ H) = (Finset.Icc 1 H).filter Nat.Prime := by
+    ext p
+    simp only [A, Finset.mem_filter, Finset.mem_Icc]
+    exact ⟨fun ⟨⟨⟨h1, _⟩, hp⟩, hle⟩ => ⟨⟨h1, hle⟩, hp⟩,
+      fun ⟨⟨h1, hle⟩, hp⟩ => ⟨⟨⟨h1, le_trans hle hHS⟩, hp⟩, hle⟩⟩
+  have h_right : A.filter (fun p => ¬ (p ≤ H)) = (Finset.Icc (H + 1) S).filter Nat.Prime := by
+    ext p
+    simp only [A, Finset.mem_filter, Finset.mem_Icc]
+    exact ⟨fun ⟨⟨⟨_, hS⟩, hp⟩, hgt⟩ => ⟨⟨by omega, hS⟩, hp⟩,
+      fun ⟨⟨hgt, hS⟩, hp⟩ => ⟨⟨⟨by omega, hS⟩, hp⟩, by omega⟩⟩
+  rw [h_left, h_right] at h_part
+  omega
+
+/-- **Theorem 6.4e (Short-Window Semiprime Concentration Bound via `π(⌊√(2m - 2)⌋) - π(H)`):**
+On ANY shift interval `[a, a + H]` of width `H` (`2 ≤ m`, `2 * m < (H + 1) ^ 3`), the map
+`q ↦ (2m - q).minFac` injects composite `H`-rough shifts into primes in `(H, ⌊√(2m - 2)⌋]`, forcing
+`|(compositeRoughShifts m H) ∩ [a, a + H]| ≤ π(⌊√(2m - 2)⌋) - π(H)`. -/
+theorem short_window_composite_shifts_le_prime_counting_diff
+    (m H a : ℕ) (hm : 2 ≤ m) (hcube : 2 * m < (H + 1) ^ 3) :
+    ((compositeRoughShifts m H).filter (fun q => a ≤ q ∧ q ≤ a + H)).card ≤
+      ((Finset.Icc (H + 1) (Nat.sqrt (2 * m - 2))).filter Nat.Prime).card ∧
+    (H ≤ Nat.sqrt (2 * m - 2) →
+      ((compositeRoughShifts m H).filter (fun q => a ≤ q ∧ q ≤ a + H)).card ≤
+        ((Finset.Icc 1 (Nat.sqrt (2 * m - 2))).filter Nat.Prime).card -
+          ((Finset.Icc 1 H).filter Nat.Prime).card) := by
+  have h_inj :
+      ((compositeRoughShifts m H).filter (fun q => a ≤ q ∧ q ≤ a + H)).card ≤
+        ((Finset.Icc (H + 1) (Nat.sqrt (2 * m - 2))).filter Nat.Prime).card := by
+    apply Finset.card_le_card_of_injOn (fun q => (shiftToSemiprimePair m q).1)
+    · intro q hq
+      rcases Finset.mem_filter.mp hq with ⟨hq_comp, _⟩
+      have huv := shiftToSemiprimePair_mem hm hcube hq_comp
+      rcases rough_semiprime_smaller_factor_sq_le huv with ⟨hu_gt, hu_sq⟩
+      have hu_prime : (shiftToSemiprimePair m q).1.Prime := (Finset.mem_filter.mp huv).2.1
+      have hu_sqrt : (shiftToSemiprimePair m q).1 ≤ Nat.sqrt (2 * m - 2) := Nat.le_sqrt.mpr hu_sq
+      exact Finset.mem_filter.mpr ⟨Finset.mem_Icc.mpr ⟨Nat.succ_le_of_lt hu_gt, hu_sqrt⟩, hu_prime⟩
+    · intro q1 hq1 q2 hq2 heq
+      rcases Finset.mem_filter.mp hq1 with ⟨hq1_comp, ha1, hb1⟩
+      rcases Finset.mem_filter.mp hq2 with ⟨hq2_comp, ha2, hb2⟩
+      by_contra hne
+      have huv1 := shiftToSemiprimePair_mem hm hcube hq1_comp
+      have huv2 := shiftToSemiprimePair_mem hm hcube hq2_comp
+      have hinv1 := semiprimePairToShift_left_inv hq1_comp
+      have hinv2 := semiprimePairToShift_left_inv hq2_comp
+      rcases lt_trichotomy q1 q2 with hlt | rfl | hgt
+      · have hlt' : semiprimePairToShift m (shiftToSemiprimePair m q1) <
+            semiprimePairToShift m (shiftToSemiprimePair m q2) := by rw [hinv1, hinv2]; exact hlt
+        have hspan' : semiprimePairToShift m (shiftToSemiprimePair m q2) -
+            semiprimePairToShift m (shiftToSemiprimePair m q1) ≤ H := by rw [hinv1, hinv2]; omega
+        exact (rough_semiprime_close_shifts_disjoint_factors huv1 huv2 hlt' hspan').1 heq
+      · exact hne rfl
+      · have hgt' : semiprimePairToShift m (shiftToSemiprimePair m q2) <
+            semiprimePairToShift m (shiftToSemiprimePair m q1) := by rw [hinv1, hinv2]; exact hgt
+        have hspan' : semiprimePairToShift m (shiftToSemiprimePair m q1) -
+            semiprimePairToShift m (shiftToSemiprimePair m q2) ≤ H := by rw [hinv1, hinv2]; omega
+        exact (rough_semiprime_close_shifts_disjoint_factors huv2 huv1 hgt' hspan').1 heq.symm
+  refine ⟨h_inj, fun hHS => ?_⟩
+  rw [← card_primes_Icc_succ_eq_sub H (Nat.sqrt (2 * m - 2)) hHS]
+  exact h_inj
+
 /-! ## Section 6.5: One-Sided Deficit `D(m)` Eliminating the Two-Sided `M₄` `Li`-Offset Obstruction -/
 
 /-- **Definition 6.5 (One-Sided Goldbach Deficit):**
