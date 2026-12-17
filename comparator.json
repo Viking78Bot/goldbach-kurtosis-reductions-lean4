@@ -12,7 +12,8 @@
     "GoldbachKurtosisReductions.conditional_four_pillar_closure_of_formal_conjectures_goldbach",
     "GoldbachKurtosisReductions.concrete_bilinear_partition_and_short_window_pi_bound",
     "GoldbachKurtosisReductions.one_sided_deficit_octave_closure",
-    "GoldbachKurtosisReductions.edge_semiprime_divisible_cap_and_selberg_two_form_sieve"
+    "GoldbachKurtosisReductions.edge_semiprime_divisible_cap_and_selberg_two_form_sieve",
+    "GoldbachKurtosisReductions.unconditional_edge_negligibility_and_liouville_n22_synthesis"
   ],
   "permitted_axioms": [
     "propext",
