@@ -5,7 +5,7 @@
     {
       "type": "path",
       "scope": "",
-      "name": "ErdosFormalProofs",
+      "name": "GoldbachKurtosisReductions",
       "manifestFile": "lake-manifest.json",
       "inherited": false,
       "dir": "../",
