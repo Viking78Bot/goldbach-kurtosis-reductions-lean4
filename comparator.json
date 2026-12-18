@@ -18,7 +18,8 @@
     "GoldbachKurtosisReductions.central_window_debt_staircase_threshold_erasure_and_repayment_closure",
     "GoldbachKurtosisReductions.single_parabola_semiprime_compression_and_gaussian_circle_debt",
     "GoldbachKurtosisReductions.quantifier_inverted_circle_world_cake_and_fractal_mirror",
-    "GoldbachKurtosisReductions.grand_back_substitution_circle_cake_collapse_and_vise"
+    "GoldbachKurtosisReductions.grand_back_substitution_circle_cake_collapse_and_vise",
+    "GoldbachKurtosisReductions.universal_semiprime_sphere_double_bridge_and_U_star_moments"
   ],
   "permitted_axioms": [
     "propext",
