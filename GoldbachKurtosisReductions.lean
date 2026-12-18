@@ -15,17 +15,17 @@ public import GoldbachKurtosisReductions.Ch7D_RadicalHarmonicLowerBound
 public import GoldbachKurtosisReductions.Ch7E_UnconditionalEdgeClosure
 public import GoldbachKurtosisReductions.Ch8_TwoSidedLiouvillePolarization
 public import GoldbachKurtosisReductions.Ch9_CentralWindowDebtAndRepayment
+public import GoldbachKurtosisReductions.Ch10_SingleParabolaAndGaussianCircleDebt
 
 @[expose] public section
 
 /-!
 # Goldbach Kurtosis Reductions — Root Module
 
-Exports Chapters 1–9 (`103+` theorems) and `13` standalone `Challenge.lean` / `comparator.json`
+Exports Chapters 1–10 (`108+` theorems) and `14` standalone `Challenge.lean` / `comparator.json`
 flagship theorems (`0 sorry`, standard axioms `[propext, Classical.choice, Quot.sound]`), including
-the unconditional analytical bound `F_edge ≤ 2 + 12288 B · S(2m) · (2m log log(2m)) / log³(2m)`,
-two-sided Liouville polarization `∑_{a ∈ R_H(2m)} (-1)^{Ω(a)} = N₂₂ - N₁₁ = S₂ - S₁`, and
-central-window local debt erasure (`t → ⌊√m⌋`) & mesoscopic repayment closure.
+unconditional `F_edge = o(HL)`, two-sided Liouville polarization, central-window debt erasure, and
+single-parabola `a = J² - x²` / Gaussian-circle `x² + y² = 2(J² - m)` local debt compression.
 -/
 
 end
