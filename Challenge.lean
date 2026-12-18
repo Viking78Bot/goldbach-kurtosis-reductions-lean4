@@ -511,6 +511,58 @@ theorem quantifier_inverted_circle_world_cake_and_fractal_mirror
         m + r < (Nat.sqrt m + 1) * (2 * Jm + 2 - (Nat.sqrt m + 1)))) := by
   sorry
 
+/-- **Theorem 1.16 (Chapter 12 Grand Upward Back-Substitution `Ch11 → Ch10 → Ch9 → Ch8 → MainResults` and Non-Pinching Collar Vise):**
+Back-substitutes the Chapter 11 circle-world cake across all preceding chapters: proves unconditional
+circle-world exit `2m ∉ S(⌊√m⌋ + 1, ⌊√m⌋)` for every `m`, establishes the non-pinching 2-parabola
+debt-free collar `2⌊√m⌋ - 2 ≤ r₂(m)` (`N22_loc = 0`, `D_central = N11_loc`), certifies 3-parabola
+closure of the lone `2m = 992` survivor (`421 + 571 = 992`), and collapses all four free functional
+envelopes of Theorem 1.7 (`R_HL`, `η_wide`, `η_sw`, `K_kurt`) into the parameter-free two-jaw
+prime-presence vise on balloon survivors `51 ≤ m`. -/
+theorem grand_back_substitution_circle_cake_collapse_and_vise
+    (m : ℕ) :
+    let parabolaPt : ℕ → ℕ → ℕ := fun J' z => J' ^ 2 - z ^ 2
+    let circleGen : ℕ → ℕ → ℕ → ℕ := fun J' z1 z2 => 2 * J' ^ 2 - (z1 ^ 2 + z2 ^ 2)
+    let circlePairs : ℕ → ℕ → Finset (ℕ × ℕ) := fun J' t =>
+      let box := Finset.Icc 0 (J' - (t + 1))
+      (box ×ˢ box).filter (fun xy =>
+        ¬ (parabolaPt J' xy.1).Prime ∧ t < (parabolaPt J' xy.1).minFac ∧
+        ¬ (parabolaPt J' xy.2).Prime ∧ t < (parabolaPt J' xy.2).minFac)
+    let worldS : ℕ → ℕ → Finset ℕ := fun J' t =>
+      (circlePairs J' t).image (fun xy => circleGen J' xy.1 xy.2)
+    let centralRough : ℕ → ℕ → ℕ → Finset ℕ := fun m' t r =>
+      (Finset.Icc (m' - r) (m' + r)).filter (fun k => t < k.minFac ∧ t < (2 * m' - k).minFac)
+    let N11_loc : ℕ → ℕ → ℕ → ℕ := fun m' t r =>
+      ((centralRough m' t r).filter (fun k => k.Prime ∧ (2 * m' - k).Prime)).card
+    let N22_loc : ℕ → ℕ → ℕ → ℕ := fun m' t r =>
+      ((centralRough m' t r).filter (fun k => ¬ k.Prime ∧ ¬ (2 * m' - k).Prime)).card
+    let D_central : ℕ → ℕ → ℕ → ℤ := fun m' t r =>
+      (N11_loc m' t r : ℤ) - (N22_loc m' t r : ℤ)
+    let gaussianCircle : ℕ → ℕ → Finset (ℕ × ℕ) := fun m' t =>
+      let J' := Nat.sqrt m' + 1
+      let box := Finset.Icc 0 (J' - (t + 1))
+      (box ×ˢ box).filter (fun xy => xy.1 ^ 2 + xy.2 ^ 2 = 2 * (J' ^ 2 - m'))
+    let s : ℕ := Nat.sqrt m
+    let r2 : ℕ := m - (s - 1) ^ 2 - 1
+    2 * m ∉ worldS (s + 1) s ∧
+    (9 ≤ m →
+      2 * s - 2 ≤ r2 ∧
+      r2 + s + 1 ≤ m ∧
+      N22_loc m s r2 = 0 ∧
+      D_central m s r2 = (N11_loc m 0 r2 : ℤ)) ∧
+    (N22_loc 496 22 95 = 0 ∧ Nat.Prime 421 ∧ Nat.Prime 571 ∧
+      421 + 571 = 2 * 496 ∧ 0 < D_central 496 22 95) ∧
+    ((∀ m' : ℕ, 51 ≤ m' →
+        (∀ p ≤ Nat.sqrt (2 * m'), ¬ (p.Prime ∧ (2 * m' - p).Prime)) →
+        (∃ r : ℕ, r + Nat.sqrt m' + 1 ≤ m' ∧ 0 < N11_loc m' (Nat.sqrt m') r) ∨
+        (∃ t r : ℕ,
+          3 ≤ t + 1 ∧ t + 1 ≤ Nat.sqrt m' + 1 ∧
+          (Nat.sqrt m') ^ 2 < m' - r ∧
+          m' + r < (t + 1) * (2 * (Nat.sqrt m' + 1) + 2 - (t + 1)) ∧
+          ((2 * m' ∉ worldS (Nat.sqrt m' + 1) t ∧ 0 < N11_loc m' t r) ∨
+            (gaussianCircle m' t).card < N11_loc m' t r))) →
+      ∀ n : ℕ, 2 < n → Even n → ∃ p q : ℕ, Prime p ∧ Prime q ∧ n = p + q) := by
+  sorry
+
 end GoldbachKurtosisReductions
 
 end

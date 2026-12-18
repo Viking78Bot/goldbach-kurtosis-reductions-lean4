@@ -17,17 +17,19 @@ public import GoldbachKurtosisReductions.Ch8_TwoSidedLiouvillePolarization
 public import GoldbachKurtosisReductions.Ch9_CentralWindowDebtAndRepayment
 public import GoldbachKurtosisReductions.Ch10_SingleParabolaAndGaussianCircleDebt
 public import GoldbachKurtosisReductions.Ch11_CircleWorldInflationAndThreeLayerCake
+public import GoldbachKurtosisReductions.Ch12_GrandBackSubstitutionAndViseCollapse
 
 @[expose] public section
 
 /-!
 # Goldbach Kurtosis Reductions — Root Module
 
-Exports Chapters 1–11 (`115+` theorems) and `15` standalone `Challenge.lean` / `comparator.json`
+Exports Chapters 1–12 (`120+` theorems) and `16` standalone `Challenge.lean` / `comparator.json`
 flagship theorems (`0 sorry`, standard axioms `[propext, Classical.choice, Quot.sound]`), including
 unconditional `F_edge = o(HL)`, two-sided Liouville polarization, central-window debt erasure,
-single-parabola `a = J² - x²` / Gaussian-circle `x² + y² = 2(J² - m)` local debt compression, and
-quantifier-inverted circle-world inflation `S = S₀ ∪ S₊` with the fractal `2J` prime mirror.
+single-parabola / Gaussian-circle local debt compression, quantifier-inverted circle-world inflation
+`S = S₀ ∪ S₊` with the fractal `2J` prime mirror, and grand upward back-substitution collapsing
+all four free functional envelopes of Theorem 1.7 into a parameter-free prime-presence vise.
 -/
 
 end
