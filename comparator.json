@@ -16,7 +16,8 @@
     "GoldbachKurtosisReductions.unconditional_edge_negligibility_and_liouville_n22_synthesis",
     "GoldbachKurtosisReductions.two_sided_liouville_polarization_and_balloon_closure",
     "GoldbachKurtosisReductions.central_window_debt_staircase_threshold_erasure_and_repayment_closure",
-    "GoldbachKurtosisReductions.single_parabola_semiprime_compression_and_gaussian_circle_debt"
+    "GoldbachKurtosisReductions.single_parabola_semiprime_compression_and_gaussian_circle_debt",
+    "GoldbachKurtosisReductions.quantifier_inverted_circle_world_cake_and_fractal_mirror"
   ],
   "permitted_axioms": [
     "propext",

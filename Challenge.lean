@@ -465,6 +465,52 @@ theorem single_parabola_semiprime_compression_and_gaussian_circle_debt
       gaussianCircle.card = 0 ∧ N22_loc = 0) := by
   sorry
 
+/-- **Theorem 1.15 (Chapter 11 Quantifier-Inverted Circle-World Inflation `S = S₀ ∪ S₊`, Three-Layer Cake, and Fractal `2J` Mirror):**
+Formalizes the quantifier reversal generating the semiprime world `S(J, t)` forward via circles
+`N = 2J² - (x² + y²)`: proves the exact `2J` prime-mirror equivalence
+`(J² - x²) t-rough composite ↔ (J - x), (J + x) both prime`, stratifies `S = S₀ ∪ S₊` with
+`S₊(J, J - 1) = ∅`, proves zero local debt `N22_loc = 0` and `D_central = N11_loc` for all `2m ∉ S`,
+and establishes the dual monotone pinch shrinking `S(J, t)` while expanding the single-parabola
+window ceiling up to `t = ⌊√m⌋`. -/
+theorem quantifier_inverted_circle_world_cake_and_fractal_mirror
+    (J m r t1 t2 x : ℕ) :
+    let parabolaPt : ℕ → ℕ → ℕ := fun J' z => J' ^ 2 - z ^ 2
+    let circleGen : ℕ → ℕ → ℕ → ℕ := fun J' z1 z2 => 2 * J' ^ 2 - (z1 ^ 2 + z2 ^ 2)
+    let circlePairs : ℕ → ℕ → Finset (ℕ × ℕ) := fun J' t =>
+      let box := Finset.Icc 0 (J' - (t + 1))
+      (box ×ˢ box).filter (fun xy =>
+        ¬ (parabolaPt J' xy.1).Prime ∧ t < (parabolaPt J' xy.1).minFac ∧
+        ¬ (parabolaPt J' xy.2).Prime ∧ t < (parabolaPt J' xy.2).minFac)
+    let worldS : ℕ → ℕ → Finset ℕ := fun J' t =>
+      (circlePairs J' t).image (fun xy => circleGen J' xy.1 xy.2)
+    let worldS0 : ℕ → ℕ → Finset ℕ := fun J' t =>
+      ((circlePairs J' t).filter (fun xy => xy.1 = xy.2)).image (fun xy => circleGen J' xy.1 xy.2)
+    let worldSPlus : ℕ → ℕ → Finset ℕ := fun J' t =>
+      ((circlePairs J' t).filter (fun xy => xy.1 ≠ xy.2)).image (fun xy => circleGen J' xy.1 xy.2)
+    let Jm : ℕ := Nat.sqrt m + 1
+    let centralRough : Finset ℕ :=
+      (Finset.Icc (m - r) (m + r)).filter (fun k => t1 < k.minFac ∧ t1 < (2 * m - k).minFac)
+    let N11_loc : ℕ :=
+      (centralRough.filter (fun k => k.Prime ∧ (2 * m - k).Prime)).card
+    let N22_loc : ℕ :=
+      (centralRough.filter (fun k => ¬ k.Prime ∧ ¬ (2 * m - k).Prime)).card
+    let D_central : ℤ := (N11_loc : ℤ) - (N22_loc : ℤ)
+    (2 ≤ t1 → x + t1 + 1 ≤ J → J + x ≤ t1 ^ 2 →
+      ((¬ (parabolaPt J x).Prime ∧ t1 < (parabolaPt J x).minFac) ↔
+        ((J - x).Prime ∧ (J + x).Prime) ∧ (J - x) + (J + x) = 2 * J)) ∧
+    worldS J t1 = worldS0 J t1 ∪ worldSPlus J t1 ∧
+    worldSPlus J (J - 1) = ∅ ∧
+    (3 ≤ t1 + 1 → t1 + 1 ≤ Jm → (Nat.sqrt m) ^ 2 < m - r →
+      m + r < (t1 + 1) * (2 * Jm + 2 - (t1 + 1)) →
+      (0 < N22_loc → 2 * m ∈ worldS Jm t1) ∧
+      (2 * m ∉ worldS Jm t1 → N22_loc = 0 ∧ D_central = (N11_loc : ℤ))) ∧
+    (t1 ≤ t2 →
+      worldS J t2 ⊆ worldS J t1 ∧
+      (t2 ≤ J → (t1 + 1) * (2 * J + 2 - (t1 + 1)) ≤ (t2 + 1) * (2 * J + 2 - (t2 + 1))) ∧
+      ((Nat.sqrt m) ^ 2 < m - r →
+        m + r < (Nat.sqrt m + 1) * (2 * Jm + 2 - (Nat.sqrt m + 1)))) := by
+  sorry
+
 end GoldbachKurtosisReductions
 
 end
