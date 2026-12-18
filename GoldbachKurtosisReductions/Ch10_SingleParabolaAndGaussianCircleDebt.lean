@@ -79,7 +79,7 @@ theorem rough_composite_single_parabola
   have ha1 : 1 ≤ a := by omega
   have ha_ne1 : a ≠ 1 := by
     rintro rfl
-    have hm1 : (1 : ℕ).minFac = 1 := rfl
+    have hm1 : (1 : ℕ).minFac = 1 := Nat.dvd_one.mp (Nat.minFac_dvd 1)
     rw [hm1] at hma
     omega
   set u := a.minFac
@@ -151,7 +151,13 @@ theorem rough_composite_single_parabola
             have hu_z : (u : ℤ) ≤ (J : ℤ) + 1 := by exact_mod_cast hu_le
             have hP_z : (P : ℤ) ≤ (J : ℤ) := by exact_mod_cast hPJ
             linarith
-          nlinarith
+          have h_alg :
+              (u : ℤ) * (2 * (J : ℤ) + 2 - (u : ℤ)) - (P : ℤ) * (2 * (J : ℤ) + 2 - (P : ℤ)) =
+                ((u : ℤ) - (P : ℤ)) * (2 * (J : ℤ) + 2 - (u : ℤ) - (P : ℤ)) := by
+            ring
+          have h_nn : (0 : ℤ) ≤ ((u : ℤ) - (P : ℤ)) * (2 * (J : ℤ) + 2 - (u : ℤ) - (P : ℤ)) :=
+            mul_nonneg h1 h2
+          linarith
         exact_mod_cast h_z
       omega
     · have hu_ge_J2 : J + 2 ≤ u := by omega
@@ -164,7 +170,13 @@ theorem rough_composite_single_parabola
             rw [Nat.cast_sub (by omega)]; push_cast; ring
           push_cast
           rw [hP_sub]
-          nlinarith [sq_nonneg ((J : ℤ) + 1 - (P : ℤ))]
+          have h_alg2 :
+              ((J : ℤ) + 2) * ((J : ℤ) + 2) - (P : ℤ) * (2 * (J : ℤ) + 2 - (P : ℤ)) =
+                ((J : ℤ) + 1 - (P : ℤ)) ^ 2 + 2 * (J : ℤ) + 3 := by
+            ring
+          have h_sq_nn : (0 : ℤ) ≤ ((J : ℤ) + 1 - (P : ℤ)) ^ 2 := sq_nonneg _
+          have hJ_nn : (0 : ℤ) ≤ (J : ℤ) := Nat.cast_nonneg J
+          linarith
         exact_mod_cast h_z
       omega
   have hj_eq_J : j = J := le_antisymm hj_le_J hJ_le_j
@@ -227,7 +239,11 @@ theorem double_composite_debt_sum_two_squares
       ⟨x, hx_le, hax, _⟩
     rcases rough_composite_single_parabola m t r (2 * m - a) hP3 hPJ h_lo h_hi hb_icc hnb hmb with
       ⟨y, hy_le, hby, _⟩
-    have h_circle : x ^ 2 + y ^ 2 = 2 * (J ^ 2 - m) := by omega
+    have h_circle : x ^ 2 + y ^ 2 = 2 * (J ^ 2 - m) := by
+      have hsum : (a + (2 * m - a)) + (x ^ 2 + y ^ 2) = 2 * (J ^ 2) := by linarith
+      have hab : a + (2 * m - a) = 2 * m := by omega
+      have hJ2_split : J ^ 2 = m + (J ^ 2 - m) := by omega
+      linarith
     exact ⟨x, y, hx_le, hy_le, hax, hby, h_circle⟩
   refine ⟨h_pointwise, ?_⟩
   unfold N22_loc gaussianDebtCircle
@@ -263,6 +279,7 @@ theorem double_composite_debt_sum_two_squares
       have h1 : J ^ 2 - a2 = x2 * x2 := by omega
       rw [h1, Nat.sqrt_eq]
     rw [hx1_eq, hx2_eq] at hfst
+    dsimp only at hfst
     rw [hfst] at hax1
     omega
 
@@ -308,12 +325,13 @@ theorem even_midpoint_single_parabola_debt_zero
     -- Modulo 4 parity of squares: s^2 % 4 = 0 if s even, 1 if s odd
     have sq_mod4 : ∀ z : ℕ, (z % 2 = 0 → (z ^ 2) % 4 = 0) ∧ (z % 2 = 1 → (z ^ 2) % 4 = 1) := by
       intro z
+      set qz := z / 2
       constructor <;> intro hz
-      · have h2 : z = 2 * (z / 2) := by omega
-        have h4 : z ^ 2 = 4 * ((z / 2) ^ 2) := by rw [h2]; ring
+      · have h2 : z = 2 * qz := by omega
+        have h4 : z ^ 2 = 4 * (qz ^ 2) := by rw [h2]; ring
         omega
-      · have h2 : z = 2 * (z / 2) + 1 := by omega
-        have h4 : z ^ 2 = 4 * ((z / 2) ^ 2 + (z / 2)) + 1 := by rw [h2]; ring
+      · have h2 : z = 2 * qz + 1 := by omega
+        have h4 : z ^ 2 = 4 * (qz ^ 2 + qz) + 1 := by rw [h2]; ring
         omega
     by_cases hJ_ev : J % 2 = 0
     · have hJ4 : (J ^ 2) % 4 = 0 := (sq_mod4 J).1 hJ_ev
@@ -351,7 +369,7 @@ theorem even_midpoint_single_parabola_debt_zero
 theorem prime_three_mod_four_dvd_add_sq
     {p x y : ℕ} (hp : p.Prime) (hp4 : p % 4 = 3) (hdvd : p ∣ x ^ 2 + y ^ 2) :
     p ∣ x ∧ p ∣ y := by
-  letI : Fact p.Prime := ⟨hp⟩
+  have : Fact p.Prime := ⟨hp⟩
   have hy_dvd : p ∣ y := by
     by_contra hnot_y
     have hnot_x : ¬ (p ∣ x) := by
@@ -400,11 +418,13 @@ theorem prime_three_mod_four_dvd_add_sq
       dsimp only [k]
       have hneg1_sq : (-1 : ZMod p) ^ 2 = 1 := by ring
       rw [pow_add, pow_mul, hneg1_sq, one_pow, pow_one, one_mul]
-    have h1_neg1 : (1 : ZMod p) = -1 := by
-      rw [← hlhs, hx2_eq, hrhs]
+    have h1_neg1 : (1 : ZMod p) = -1 :=
+      hlhs.symm.trans ((congrArg (· ^ k) hx2_eq).trans hrhs)
     have h2_zero : ((2 : ℕ) : ZMod p) = 0 := by
-      push_cast
-      linear_combination h1_neg1
+      have h_add : (1 : ZMod p) + 1 = (-1 : ZMod p) + 1 := congrArg (· + 1) h1_neg1
+      calc ((2 : ℕ) : ZMod p) = (1 : ZMod p) + 1 := by norm_num
+        _ = (-1 : ZMod p) + 1 := h_add
+        _ = 0 := by ring
     have hp_dvd2 : p ∣ 2 := (ZMod.natCast_eq_zero_iff 2 p).mp h2_zero
     have hp_le2 : p ≤ 2 := Nat.le_of_dvd (by norm_num) hp_dvd2
     omega
